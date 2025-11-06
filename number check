@@ -1,0 +1,33 @@
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+    "math"
+)
+
+func printNumberInfo(number int) {
+	result := math.Sqrt(float64(number))
+    var resint int = (int(result))
+    if number > 0 {
+		fmt.Printf("Число %d положительное.\n", number)
+	} else if number < 0 {
+		fmt.Printf("Число %d отрицательное.\n", number)
+	} else {
+		fmt.Println("Число равно 0.")
+    }
+    if number%2 == 0 {
+		fmt.Printf("Число %d четное.\n", number)
+	} else if number%2 != 0 {
+		fmt.Printf("Число %d нечетное.\n", number)
+	}
+	if number > 0 {
+        if math.Mod(result,1)==0{
+            fmt.Printf("Квадратный корень числа %d является целым числом и равен %d.\n",number,resint)
+        }else{
+            fmt.Printf("Квадратный корень числа %d не является целым числом и равен %.5f.\n",number,result)
+        }
+	}
+}
